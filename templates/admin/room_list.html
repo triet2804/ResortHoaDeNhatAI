@@ -1,0 +1,99 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        Danh sách phòng
+    </h2>
+
+    <table class="table table-bordered">
+
+        <thead>
+
+        <tr>
+
+    <th>Mã phòng</th>
+    <th>Ảnh</th>
+    <th>Tên phòng</th>
+    <th>Loại phòng</th>
+    <th>Giá</th>
+    <th>Sức chứa</th>
+    <th>Hành động</th>
+
+</tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for room in rooms %}
+
+<tr>
+
+    <td>{{ room.maphong }}</td>
+
+    <!-- ẢNH PHÒNG -->
+    <td>
+
+        {% if room.hinhanh %}
+
+        <img
+        src="{{ url_for('static', filename='uploads/' + room.hinhanh) }}"
+        width="120"
+        class="rounded">
+
+        {% else %}
+
+        Không có ảnh
+
+        {% endif %}
+
+    </td>
+
+    <!-- TÊN PHÒNG -->
+    <td>{{ room.tenphong }}</td>
+
+    <!-- LOẠI PHÒNG -->
+    <td>{{ room.loaiphong }}</td>
+
+    <!-- GIÁ -->
+    <td>{{ room.gia }}</td>
+
+    <!-- SỨC CHỨA -->
+    <td>{{ room.succhua }}</td>
+
+    <!-- HÀNH ĐỘNG -->
+    <td>
+
+        <a
+        href="/room/edit/{{ room.maphong }}"
+        class="btn btn-warning btn-sm">
+
+        Sửa
+
+        </a>
+
+        <a
+        href="/room/delete/{{ room.maphong }}"
+        class="btn btn-danger btn-sm"
+        onclick="return confirm('Bạn có chắc muốn xóa phòng này?')">
+
+        Xóa
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

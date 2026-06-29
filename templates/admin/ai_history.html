@@ -1,0 +1,45 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Lịch sử dự đoán AI</h2>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+    <th>ID</th>
+    <th>Ngày dự đoán</th>
+    <th>Doanh thu dự đoán</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in history %}
+
+<tr>
+
+    <td>{{ row.id }}</td>
+
+    <td>{{ row.ngay_du_doan }}</td>
+
+    <td>
+
+    {{ "{:,.0f}".format(row.doanhthu_du_doan) }}
+
+    VNĐ
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

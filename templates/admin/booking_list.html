@@ -1,0 +1,75 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h2>Danh sách đơn đặt phòng</h2>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Mã đơn</th>
+<th>Khách hàng</th>
+<th>Phòng</th>
+<th>Ngày nhận</th>
+<th>Ngày trả</th>
+<th>Số người</th>
+<th>Trạng thái</th>
+<th>Hành động</th>
+<th>Tổng tiền</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for b in bookings %}
+
+<tr>
+
+<td>{{ b.madat }}</td>
+<td>{{ b.hoten }}</td>
+<td>{{ b.tenphong }}</td>
+<td>{{ b.ngaynhan }}</td>
+<td>{{ b.ngaytra }}</td>
+<td>{{ b.songuoi }}</td>
+<td>{{ b.trangthai }}</td>
+<td>{{ b.tongtien }}</td>
+
+<td>
+
+<td>
+
+    <a href="/booking/approve/{{ b.madat }}"
+       class="btn btn-success btn-sm">
+       Duyệt
+    </a>
+
+    <a href="/booking/cancel/{{ b.madat }}"
+       class="btn btn-danger btn-sm">
+       Hủy
+    </a>
+
+    <a href="/booking/checkout/{{ b.madat }}"
+       class="btn btn-primary btn-sm">
+       Check-out
+    </a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2 class="fw-bold">
+
+🤖 AI Dự Đoán Doanh Thu
+
+</h2>
+
+<a href="/ai/history"
+class="btn btn-outline-primary">
+
+Lịch sử AI
+
+</a>
+
+</div>
+
+<div class="row">
+
+<div class="col-lg-4">
+
+<div class="card border-0 shadow">
+
+<div class="card-body text-center">
+
+<h5 class="text-muted">
+
+Doanh thu dự đoán
+
+</h5>
+
+<h2 class="text-success fw-bold">
+
+{{ "{:,.0f}".format(prediction) }}
+
+VNĐ
+
+</h2>
+
+<hr>
+
+<p class="text-muted">
+
+Kết quả được dự đoán bằng
+Linear Regression
+từ dữ liệu doanh thu
+các tháng trước.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-8">
+
+<div class="card border-0 shadow">
+
+<div class="card-header bg-primary text-white">
+
+Biểu đồ doanh thu
+
+</div>
+
+<div class="card-body">
+
+<img
+src="{{ url_for('static', filename='charts/revenue.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<div class="card border-0 shadow">
+
+<div class="card-body">
+
+<h4>
+
+Thông tin AI
+
+</h4>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="alert alert-primary text-center">
+
+📈
+
+<h5>
+
+Linear Regression
+
+</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="alert alert-success text-center">
+
+📊
+
+<h5>
+
+Dữ liệu MySQL
+
+</h5>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="alert alert-warning text-center">
+
+🤖
+
+<h5>
+
+Machine Learning
+
+</h5>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

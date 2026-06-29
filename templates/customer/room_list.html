@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+
+<meta charset="UTF-8">
+<title>Danh sách phòng</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<style>
+
+body{
+    background:#f5f7fb;
+}
+
+.room-card{
+    border-radius:15px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.room-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.room-img{
+    height:220px;
+    object-fit:cover;
+}
+
+.price{
+    font-size:18px;
+    font-weight:bold;
+    color:#0d6efd;
+}
+
+.badge-type{
+    background:#0d6efd;
+    color:white;
+    padding:5px 10px;
+    border-radius:10px;
+    font-size:12px;
+}
+
+.btn-book{
+    width:100%;
+    border-radius:10px;
+}
+.room-image{
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+
+<a class="navbar-brand" href="/customer">
+🏨 Resort Hoa Đệ Nhất AI
+</a>
+
+<a href="/logout" class="btn btn-outline-light">
+Đăng xuất
+</a>
+
+</div>
+</nav>
+
+<!-- CONTENT -->
+<div class="container py-5">
+
+<h2 class="text-center mb-4 fw-bold text-primary">
+Danh sách phòng trống
+</h2>
+
+<div class="row">
+
+{% for room in rooms %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card room-card shadow border-0">
+
+<img
+src="{{ url_for('static', filename='uploads/' + room.hinhanh) }}"
+class="card-img-top room-image"
+alt="{{ room.tenphong }}">
+
+<div class="card-body">
+
+<h5 class="fw-bold">
+{{ room.tenphong }}
+</h5>
+
+<span class="badge-type">
+{{ room.loaiphong }}
+</span>
+
+<hr>
+
+<p class="price">
+💰 {{ room.gia }} VNĐ / đêm
+</p>
+
+<p class="text-muted">
+✓ Wifi miễn phí <br>
+✓ Điều hòa <br>
+✓ TV <br>
+✓ Dịch vụ 24/7
+</p>
+
+<a href="/book/{{ room.maphong }}"
+class="btn btn-primary btn-book">
+
+Đặt ngay
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</body>
+</html>

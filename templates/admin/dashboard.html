@@ -1,0 +1,181 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<h2 class="mb-4 fw-bold">
+Dashboard Quản Trị
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow text-center">
+
+<div class="card-body">
+
+<h1 class="text-primary">
+
+<i class="bi bi-building"></i>
+
+</h1>
+
+<h2>{{ total_room.total_room }}</h2>
+
+<p class="text-muted">
+
+Tổng phòng
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow text-center">
+
+<div class="card-body">
+
+<h1 class="text-success">
+
+<i class="bi bi-people-fill"></i>
+
+</h1>
+
+<h2>{{ total_customer.total_customer }}</h2>
+
+<p class="text-muted">
+
+Khách hàng
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow text-center">
+
+<div class="card-body">
+
+<h1 class="text-warning">
+
+<i class="bi bi-calendar-check"></i>
+
+</h1>
+
+<h2>{{ total_booking.total_booking }}</h2>
+
+<p class="text-muted">
+
+Đặt phòng
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-3 col-md-6">
+
+<div class="card border-0 shadow text-center">
+
+<div class="card-body">
+
+<h1 class="text-danger">
+
+<i class="bi bi-cash-stack"></i>
+
+</h1>
+
+<h3>
+
+{{ "{:,.0f}".format(revenue.revenue) }} VNĐ
+
+</h3>
+
+<p class="text-muted">
+
+Doanh thu
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<hr class="my-5">
+
+<h4 class="mb-3">
+
+Chức năng nhanh
+
+</h4>
+
+<div class="row g-3">
+
+<div class="col-md-3">
+
+<a href="/rooms" class="btn btn-primary w-100">
+
+<i class="bi bi-building"></i>
+
+Quản lý phòng
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="/admin/customers" class="btn btn-success w-100">
+
+<i class="bi bi-people"></i>
+
+Khách hàng
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="/admin/bookings" class="btn btn-warning w-100">
+
+<i class="bi bi-calendar-check"></i>
+
+Đặt phòng
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="/ai/revenue" class="btn btn-danger w-100">
+
+<i class="bi bi-graph-up-arrow"></i>
+
+AI Dự đoán
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

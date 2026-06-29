@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-5 col-md-7">
+
+<div class="card border-0 shadow-lg rounded-4">
+
+<div class="card-body p-5">
+
+<div class="text-center mb-4">
+
+<h1>🏨</h1>
+
+<h3 class="fw-bold text-primary">
+Resort Hoa Đệ Nhất AI
+</h3>
+
+<p class="text-muted">
+Đăng nhập để tiếp tục sử dụng hệ thống
+</p>
+
+</div>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label class="form-label fw-bold">
+
+Email hoặc Username
+
+</label>
+
+<input
+type="text"
+name="username"
+class="form-control form-control-lg"
+placeholder="Nhập Email hoặc Username"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label class="form-label fw-bold">
+
+Mật khẩu
+
+</label>
+
+<div class="input-group">
+
+<input
+type="password"
+id="password"
+name="password"
+class="form-control form-control-lg"
+placeholder="Nhập mật khẩu"
+required>
+
+<button
+class="btn btn-outline-secondary"
+type="button"
+onclick="togglePassword()">
+
+👁
+
+</button>
+
+</div>
+
+</div>
+
+<button
+class="btn btn-primary btn-lg w-100">
+
+Đăng nhập
+
+</button>
+
+<div class="text-center mt-4">
+
+<p>
+
+Chưa có tài khoản?
+
+<a href="/register">
+
+Đăng ký ngay
+
+</a>
+
+</p>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+let x=document.getElementById("password");
+
+if(x.type==="password"){
+
+x.type="text";
+
+}else{
+
+x.type="password";
+
+}
+
+}
+
+</script>
+
+{% endblock %}

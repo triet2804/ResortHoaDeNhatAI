@@ -1,0 +1,33 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<h2>Danh sách khách hàng</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>ID</th>
+<th>Họ tên</th>
+<th>SĐT</th>
+<th>Email</th>
+
+</tr>
+
+{% for c in customers %}
+
+<tr>
+
+<td>{{ c.makh }}</td>
+<td>{{ c.hoten }}</td>
+<td>{{ c.sdt }}</td>
+<td>{{ c.email }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
